@@ -67,21 +67,24 @@ p.child_name = "asgar"
 # ---
 
 class NameField:
-    def __init__(self, name=None):
+    def __set_name__(self, owner, name):
         self.name = name
 
     def __get__(self, instance, owner):
-        return self.name
+        return instance.__dict__[self.name]
 
     def __set__(self, instance, value):
+        print(self)
+        print(instance)
         if 0 < len(value) < 15:
-            self.name = value
+            instance.__dict__[self.name] = value
+
         else:
             raise ValueError(f"Invalid value")
 
     def __delete__(self, instance):
         print("Deleting...")
-        del self.name
+        del instance.__dict__[self.name]
 
 
 
@@ -97,7 +100,21 @@ class  Parent:
         self.mother_name = mother_name
 
 
-p = Parent()
+p = Parent("raza", "mohmmade", "nagar")
 print(p.child_name)
 print(p.mother_name)
 print(p.father_name)
+print(p.__dict__)
+
+p.child_name = "amir"
+p.father_name = "asgar"
+p.mother_name = "sophia"
+
+print(p.child_name)
+print(p.mother_name)
+print(p.father_name)
+print(p.__dict__)
+
+del p.child_name
+#!print(p.child_name) ERROR
+
